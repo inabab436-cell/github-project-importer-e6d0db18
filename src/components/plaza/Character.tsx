@@ -67,7 +67,6 @@ export function Character({
       <div className="absolute left-1/2 top-full h-[8%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-foreground/30 blur-[2px]" />
       <div className="h-full" style={{ transform: facing === "left" ? "scaleX(-1)" : undefined }}>
         <div
-          key={emote === undefined ? "base" : `${emote}-${String(emoteAt)}`}
           className={`${emote === undefined ? `plaza-${action}` : `plaza-emote-${emote}`} relative h-full origin-bottom`}
           style={
             emote === undefined ? { animationDelay: `${-((x * 7 + y * 3) % 10) / 4}s` } : undefined
