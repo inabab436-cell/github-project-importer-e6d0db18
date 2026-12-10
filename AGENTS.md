@@ -66,3 +66,5 @@ them unused.
 
 ## Supabase
 - Server-only via src/integrations/supabase/client.server.ts; no key in client code; each server fn calls requireUserId() first, filters by it, zod input, generic errors. Why: user wants all requests through the server.
+
+- Head attachment: keep head/face cutouts in the torso transform without independent head rotation, translation or scaling; facial expressions still swap per emote. Why: the full-canvas heads include neck/collar pixels, which separate from the shirt when transformed alone.
