@@ -4,7 +4,10 @@ import { getSupabaseAuth } from "@/integrations/supabase/client.server";
 /** Generic error: no provider details reach the caller. */
 export class PublicError extends Error {}
 
-/** Verifies the session first; returns the user id from the session, never from input. */
+/**
+ * Verifies the session first; the user id comes from the session, never from input.
+ * @returns The signed-in user id.
+ */
 export async function requireUserId(): Promise<string> {
   const header = getRequestHeader("authorization") ?? "";
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";

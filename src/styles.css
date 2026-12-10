@@ -211,3 +211,38 @@
 .plaza-stars { animation: plaza-twinkle 5s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .plaza-stars { animation: none; } }
 .plaza-layer { position: absolute; max-width: none; user-select: none; pointer-events: none; }
+
+/* Emotes (HUD bar): one class per emote on the rig root; arms pivot at the shoulders */
+.plaza-arm-l { transform-origin: 17% 45%; }
+.plaza-arm-r { transform-origin: 85% 45%; }
+.plaza-head { transform-origin: 50% 33%; }
+@keyframes emote-wave-arm { 0%,100% { transform: rotate(-150deg); } 50% { transform: rotate(-115deg); } }
+@keyframes emote-heart-l { 0% { transform: rotate(0); } 25%,85% { transform: rotate(-125deg); } 100% { transform: rotate(0); } }
+@keyframes emote-heart-r { 0% { transform: rotate(0); } 25%,85% { transform: rotate(125deg); } 100% { transform: rotate(0); } }
+@keyframes emote-laugh { 0%,100% { transform: rotate(0); } 15%,35%,55%,75% { transform: rotate(16deg) translateY(2%); } 25%,45%,65%,85% { transform: rotate(10deg); } }
+@keyframes emote-laugh-l { 0%,100% { transform: rotate(0); } 15%,85% { transform: rotate(-55deg); } }
+@keyframes emote-laugh-r { 0%,100% { transform: rotate(0); } 15%,85% { transform: rotate(55deg); } }
+@keyframes emote-jump { 0%,100% { transform: translateY(0); } 15% { transform: translateY(-9%); } 30% { transform: translateY(0); } }
+@keyframes emote-shock-l { 0%,100% { transform: rotate(0); } 12%,85% { transform: rotate(150deg); } }
+@keyframes emote-shock-r { 0%,100% { transform: rotate(0); } 12%,85% { transform: rotate(-150deg); } }
+@keyframes emote-yawn-l { 0%,100% { transform: rotate(0); } 35%,75% { transform: rotate(165deg); } }
+@keyframes emote-yawn-r { 0%,100% { transform: rotate(0); } 35%,75% { transform: rotate(-165deg); } }
+@keyframes emote-yawn-head { 0%,100% { transform: rotate(0); } 35%,75% { transform: rotate(-10deg) translateY(-1%); } }
+@keyframes emote-yawn-body { 0%,100% { transform: scaleY(1); } 35%,75% { transform: scaleY(1.03); } }
+@keyframes emote-collapse { 0% { transform: rotate(0); } 15% { transform: rotate(-6deg) scaleY(0.94); } 40%,88% { transform: rotate(88deg) translateX(8%); } 100% { transform: rotate(0); } }
+@keyframes emote-float { 0% { opacity: 0; transform: translate(-50%, 20%) scale(0.6); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 80% { opacity: 1; transform: translate(-50%, -60%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -90%) scale(0.9); } }
+.plaza-emote-wave .plaza-arm-r { animation: emote-wave-arm 0.5s ease-in-out infinite; }
+.plaza-emote-heart .plaza-arm-l { animation: emote-heart-l 3s ease-in-out both; }
+.plaza-emote-heart .plaza-arm-r { animation: emote-heart-r 3s ease-in-out both; }
+.plaza-emote-laugh .plaza-torso { animation: emote-laugh 3s ease-in-out both; }
+.plaza-emote-laugh .plaza-arm-l { animation: emote-laugh-l 3s ease-in-out both; }
+.plaza-emote-laugh .plaza-arm-r { animation: emote-laugh-r 3s ease-in-out both; }
+.plaza-emote-shock { animation: emote-jump 3s ease-out both; }
+.plaza-emote-shock .plaza-arm-l { animation: emote-shock-l 3s ease-out both; }
+.plaza-emote-shock .plaza-arm-r { animation: emote-shock-r 3s ease-out both; }
+.plaza-emote-yawn .plaza-torso { animation: emote-yawn-body 3s ease-in-out both; }
+.plaza-emote-yawn .plaza-arm-l { animation: emote-yawn-l 3s ease-in-out both; }
+.plaza-emote-yawn .plaza-arm-r { animation: emote-yawn-r 3s ease-in-out both; }
+.plaza-emote-yawn .plaza-head { animation: emote-yawn-head 3s ease-in-out both; }
+.plaza-emote-collapse { animation: emote-collapse 4s ease-in-out both; }
+.plaza-emote-float { position: absolute; left: 50%; bottom: 100%; font-size: 2.2em; line-height: 1; pointer-events: none; animation: emote-float 2.4s ease-out infinite; }

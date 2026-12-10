@@ -7,6 +7,7 @@ import { useCrowd } from "@/components/plaza/useCrowd";
 import { usePlazaGestures } from "@/components/plaza/usePlazaGestures";
 import { cameraTransform } from "@/components/plaza/camera";
 import type { Agent } from "@/components/plaza/useCrowd";
+import { EMOTES } from "@/components/plaza/emotes";
 
 const a = (
   id: string,
@@ -91,12 +92,40 @@ function Index() {
               }
               selected={p.id === "me"}
               bubble={p.bubble}
+              emote={p.emote}
+              emoteAt={p.emoteAt}
             />
           ))}
         </div>
       </div>
       <div id="ui-layer" className="pointer-events-none absolute inset-0">
         <h1 className="elissa-name absolute left-[4%] top-[2.5%]">Elissa</h1>
+        <div
+          role="toolbar"
+          aria-label="الحركات"
+          className="pointer-events-auto absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full border border-white/15 bg-black/45 p-1.5 shadow-lg backdrop-blur-md"
+          onPointerDown={(e) => {
+            e.stopPropagation();
+          }}
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
+        >
+          {EMOTES.map((em) => (
+            <button
+              key={em.id}
+              type="button"
+              aria-label={em.label}
+              title={em.label}
+              className="grid size-11 place-items-center rounded-full text-2xl transition-transform hover:bg-white/10 active:scale-90"
+              onClick={() => {
+                crowd.emote(em.id);
+              }}
+            >
+              {em.icon}
+            </button>
+          ))}
+        </div>
       </div>
     </main>
   );

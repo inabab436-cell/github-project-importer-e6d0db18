@@ -66,3 +66,4 @@ them unused.
 
 ## Supabase
 - Server-only via src/integrations/supabase/client.server.ts; no key in client code; each server fn calls requireUserId() first, filters by it, zod input, generic errors. Why: user wants all requests through the server.
+- Emotes: the list lives in src/components/plaza/emotes.ts; an emote is a `plaza-emote-<id>` class on the character rig (keyframes in src/styles.css, arms pivot at the shoulders) plus a floating icon, played on "me" from the HUD bar in #ui-layer and ended by walking or its duration (useCrowd.ts). Why: one place to add a new emote, same rig for every skin.

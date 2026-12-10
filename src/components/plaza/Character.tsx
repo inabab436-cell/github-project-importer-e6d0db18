@@ -1,6 +1,8 @@
 import type { ReactElement } from "react";
 import { SKINS } from "./characterParts";
 import type { Skin } from "./characterParts";
+import { emoteIcon } from "./emotes";
+import type { Emote } from "./emotes";
 
 export { SKINS };
 export type { Skin };
@@ -19,6 +21,9 @@ export type CharacterProps = {
   selected?: boolean;
   name?: string;
   bubble?: string | undefined;
+  emote?: Emote | undefined;
+  /** Changes when the emote restarts, so the animation replays. */
+  emoteAt?: number | undefined;
 };
 
 // 2D sprite character animated with CSS (no 3D). Size scales with depth (y).
@@ -31,6 +36,8 @@ export function Character({
   selected,
   name,
   bubble,
+  emote,
+  emoteAt,
 }: CharacterProps): ReactElement {
   const scale = 0.55 + (y / 100) * 0.6;
   const { parts, width, height } = SKINS[skin];
@@ -52,11 +59,19 @@ export function Character({
       {selected === true && (
         <div className="plaza-ring absolute left-1/2 top-full h-[22%] w-[140%] -translate-x-1/2 -translate-y-1/2 rounded-[50%]" />
       )}
+      {emote !== undefined && (
+        <span key={emoteAt} className="plaza-emote-float" aria-hidden>
+          {emoteIcon(emote)}
+        </span>
+      )}
       <div className="absolute left-1/2 top-full h-[8%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-foreground/30 blur-[2px]" />
       <div className="h-full" style={{ transform: facing === "left" ? "scaleX(-1)" : undefined }}>
         <div
-          className={`plaza-${action} relative h-full origin-bottom`}
-          style={{ animationDelay: `${-((x * 7 + y * 3) % 10) / 4}s` }}
+          key={emote === undefined ? "base" : `${emote}-${String(emoteAt)}`}
+          className={`${emote === undefined ? `plaza-${action}` : `plaza-emote-${emote}`} relative h-full origin-bottom`}
+          style={
+            emote === undefined ? { animationDelay: `${-((x * 7 + y * 3) % 10) / 4}s` } : undefined
+          }
         >
           {/* Layered rig: six separate parts stacked on one canvas (legs under, then body, arms, head) */}
           <img

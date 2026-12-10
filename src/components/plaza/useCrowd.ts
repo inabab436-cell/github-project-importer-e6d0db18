@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Skin } from "./Character";
+import { emoteInfo } from "./emotes";
+import type { Emote } from "./emotes";
 import { cameraGoal, followCamera, panCamera, walkTarget, zoomCamera } from "./camera";
 import type { Camera, Point, View } from "./camera";
 import type { Orientation } from "./sceneLayers";
@@ -15,6 +17,9 @@ export type Agent = {
   facing: "left" | "right";
   moving: boolean;
   bubble?: string | undefined;
+  /** Emote playing now, and when it started (performance.now ms). */
+  emote?: Emote | undefined;
+  emoteAt?: number | undefined;
 };
 
 export type Crowd = {
@@ -26,12 +31,25 @@ export type Crowd = {
   panBy: (dx: number, dy: number, view: View) => void;
   /** User zoom: scales by `factor` around `at`, an offset from mid-screen in View units; also stops following. */
   zoomBy: (factor: number, at: Point, view: View) => void;
+  /** Plays an emote on "me"; walking or the emote's end returns to idle. */
+  emote: (id: Emote) => void;
 };
 
 /** Y is weighted more for distance checks (depth is compressed). */
 const Y_W = 1.8;
 export const SPEED = 24;
 const NEAR = 14;
+
+function endEmote(p: Agent, now: number): void {
+  if (p.emote === undefined) {
+    return;
+  }
+  const over = now - (p.emoteAt ?? 0) > emoteInfo(p.emote).seconds * 1000;
+  if (p.moving || over) {
+    p.emote = undefined;
+    p.emoteAt = undefined;
+  }
+}
 
 const findMe = (crowd: Array<Agent>): Agent | undefined => crowd.find((p) => p.id === "me");
 
@@ -93,6 +111,7 @@ export function useCrowd(initial: Array<Agent>): Crowd {
       const orientation = currentOrientation();
       for (const p of crowd) {
         step(p, dt, orientation);
+        endEmote(p, t);
       }
       const me = findMe(crowd);
       for (const p of crowd) {
@@ -129,5 +148,14 @@ export function useCrowd(initial: Array<Agent>): Crowd {
     camRef.current = zoomCamera(camRef.current, factor, at, view);
     setCamera(camRef.current);
   }, []);
-  return { agents, camera, walkTo, panBy, zoomBy };
+  const emote = useCallback((id: Emote): void => {
+    const me = findMe(ref.current);
+    if (me !== undefined) {
+      me.tx = me.x;
+      me.ty = me.y;
+      me.emote = id;
+      me.emoteAt = performance.now();
+    }
+  }, []);
+  return { agents, camera, walkTo, panBy, zoomBy, emote };
 }
