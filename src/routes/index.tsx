@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { PlazaScene } from "@/components/plaza/PlazaScene";
 import { FIRST_PAINT } from "@/components/plaza/sceneLayers";
-import { Character } from "@/components/plaza/Character";
+import { Character, SKINS } from "@/components/plaza/Character";
 import { useCrowd } from "@/components/plaza/useCrowd";
 import { usePlazaGestures } from "@/components/plaza/usePlazaGestures";
 import { cameraTransform } from "@/components/plaza/camera";
@@ -62,6 +62,15 @@ function Index() {
   const crowd = useCrowd(START);
   const { agents, camera } = crowd;
   const stageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Load every emote face up front so the head never blanks when an emote starts.
+    for (const skin of Object.values(SKINS)) {
+      for (const src of Object.values(skin.faces)) {
+        const img = new Image();
+        img.src = src;
+      }
+    }
+  }, []);
   const gestures = usePlazaGestures(stageRef, crowd);
   return (
     <main

@@ -40,7 +40,7 @@ export function Character({
   emoteAt,
 }: CharacterProps): ReactElement {
   const scale = 0.55 + (y / 100) * 0.6;
-  const { parts, width, height } = SKINS[skin];
+  const { parts, faces, width, height } = SKINS[skin];
   return (
     <div
       className="absolute -translate-x-1/2 -translate-y-full"
@@ -129,7 +129,7 @@ export function Character({
               className={`plaza-arm-r ${PART}`}
             />
             <img
-              src={parts.head}
+              src={emote === undefined ? parts.head : faces[emote]}
               alt=""
               aria-hidden
               draggable={false}

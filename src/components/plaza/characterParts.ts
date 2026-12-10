@@ -1,4 +1,5 @@
 // Characters, taken apart: every skin is six stacked parts on the same canvas (legs, body, arms, head).
+// `faces` holds one head per emote (same canvas as head), swapped in while the emote plays.
 // Stacked untouched they redraw the original drawing exactly; each part can be animated or swapped alone.
 
 import boyBlack_legL from "@/assets/plaza/characters/boy-black/leg-l.webp";
@@ -26,6 +27,31 @@ import girlPink_armL from "@/assets/plaza/characters/girl-pink/arm-l.webp";
 import girlPink_armR from "@/assets/plaza/characters/girl-pink/arm-r.webp";
 import girlPink_head from "@/assets/plaza/characters/girl-pink/head.webp";
 
+import boyBlack_face_wave from "@/assets/plaza/characters/boy-black/face-wave.webp";
+import boyBlack_face_heart from "@/assets/plaza/characters/boy-black/face-heart.webp";
+import boyBlack_face_laugh from "@/assets/plaza/characters/boy-black/face-laugh.webp";
+import boyBlack_face_shock from "@/assets/plaza/characters/boy-black/face-shock.webp";
+import boyBlack_face_yawn from "@/assets/plaza/characters/boy-black/face-yawn.webp";
+import boyBlack_face_collapse from "@/assets/plaza/characters/boy-black/face-collapse.webp";
+import girlBlack_face_wave from "@/assets/plaza/characters/girl-black/face-wave.webp";
+import girlBlack_face_heart from "@/assets/plaza/characters/girl-black/face-heart.webp";
+import girlBlack_face_laugh from "@/assets/plaza/characters/girl-black/face-laugh.webp";
+import girlBlack_face_shock from "@/assets/plaza/characters/girl-black/face-shock.webp";
+import girlBlack_face_yawn from "@/assets/plaza/characters/girl-black/face-yawn.webp";
+import girlBlack_face_collapse from "@/assets/plaza/characters/girl-black/face-collapse.webp";
+import boyWhite_face_wave from "@/assets/plaza/characters/boy-white/face-wave.webp";
+import boyWhite_face_heart from "@/assets/plaza/characters/boy-white/face-heart.webp";
+import boyWhite_face_laugh from "@/assets/plaza/characters/boy-white/face-laugh.webp";
+import boyWhite_face_shock from "@/assets/plaza/characters/boy-white/face-shock.webp";
+import boyWhite_face_yawn from "@/assets/plaza/characters/boy-white/face-yawn.webp";
+import boyWhite_face_collapse from "@/assets/plaza/characters/boy-white/face-collapse.webp";
+import girlPink_face_wave from "@/assets/plaza/characters/girl-pink/face-wave.webp";
+import girlPink_face_heart from "@/assets/plaza/characters/girl-pink/face-heart.webp";
+import girlPink_face_laugh from "@/assets/plaza/characters/girl-pink/face-laugh.webp";
+import girlPink_face_shock from "@/assets/plaza/characters/girl-pink/face-shock.webp";
+import girlPink_face_yawn from "@/assets/plaza/characters/girl-pink/face-yawn.webp";
+import girlPink_face_collapse from "@/assets/plaza/characters/girl-pink/face-collapse.webp";
+
 export const SKINS = {
   boyBlack: {
     width: 367,
@@ -37,6 +63,14 @@ export const SKINS = {
       armL: boyBlack_armL,
       armR: boyBlack_armR,
       head: boyBlack_head,
+    },
+    faces: {
+      wave: boyBlack_face_wave,
+      heart: boyBlack_face_heart,
+      laugh: boyBlack_face_laugh,
+      shock: boyBlack_face_shock,
+      yawn: boyBlack_face_yawn,
+      collapse: boyBlack_face_collapse,
     },
   },
   girlBlack: {
@@ -50,6 +84,14 @@ export const SKINS = {
       armR: girlBlack_armR,
       head: girlBlack_head,
     },
+    faces: {
+      wave: girlBlack_face_wave,
+      heart: girlBlack_face_heart,
+      laugh: girlBlack_face_laugh,
+      shock: girlBlack_face_shock,
+      yawn: girlBlack_face_yawn,
+      collapse: girlBlack_face_collapse,
+    },
   },
   boyWhite: {
     width: 374,
@@ -62,6 +104,14 @@ export const SKINS = {
       armR: boyWhite_armR,
       head: boyWhite_head,
     },
+    faces: {
+      wave: boyWhite_face_wave,
+      heart: boyWhite_face_heart,
+      laugh: boyWhite_face_laugh,
+      shock: boyWhite_face_shock,
+      yawn: boyWhite_face_yawn,
+      collapse: boyWhite_face_collapse,
+    },
   },
   girlPink: {
     width: 454,
@@ -73,6 +123,14 @@ export const SKINS = {
       armL: girlPink_armL,
       armR: girlPink_armR,
       head: girlPink_head,
+    },
+    faces: {
+      wave: girlPink_face_wave,
+      heart: girlPink_face_heart,
+      laugh: girlPink_face_laugh,
+      shock: girlPink_face_shock,
+      yawn: girlPink_face_yawn,
+      collapse: girlPink_face_collapse,
     },
   },
 } as const;
