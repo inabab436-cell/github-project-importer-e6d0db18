@@ -63,3 +63,6 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Supabase
+- Server-only via src/integrations/supabase/client.server.ts; no key in client code; each server fn calls requireUserId() first, filters by it, zod input, generic errors. Why: user wants all requests through the server.
